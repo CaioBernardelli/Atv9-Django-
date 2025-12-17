@@ -1,0 +1,8 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Template Contato{% endblock %}
+
+{% block content %}
+    <p>Telefone: {{ phone }}</p>
+    <a href="{% url 'blog_home' %}">Página Home</a>
+{% endblock %}

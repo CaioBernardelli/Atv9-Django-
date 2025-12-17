@@ -1,0 +1,69 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h2>Lista de Livros</h2>
+
+{% if perms.blog.add_livro %}
+    <a href="{% url 'livro_create' %}" class="btn btn-success">➕ Novo Livro</a>
+{% endif %}
+
+<table border="1" cellpadding="8" style="margin-top:10px;">
+    <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Editora</th>
+        <th>Autores</th>
+        <th>Preço</th>
+        <th>Estoque</th>
+        <th>Ações</th>
+    </tr>
+    {% for livro in page_obj %}
+    <tr>
+        <td>{{ livro.id }}</td>
+        <td>{{ livro.titulo }}</td>
+        <td>{{ livro.editora }}</td>
+        <td>
+            {% for autor in livro.autores.all %}
+                {{ autor.nome }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </td>
+        <td>R$ {{ livro.preco }}</td>
+        <td>{{ livro.estoque }}</td>
+        <td>
+            {% if perms.blog.add_livro %}
+                <a href="{% url 'livro_update' livro.id %}">✏️ Editar</a>
+            {% endif %}
+            {% if perms.blog.delete_livro %}
+                <a href="{% url 'livro_delete' livro.id %}">🗑️ Excluir</a>
+            {% endif %}
+            
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Nenhum livro cadastrado.</td></tr>
+    {% endfor %}
+</table>
+<div style="margin-top: 20px; font-size: 18px;">
+
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">« Anterior</a>
+    {% else %}
+        <span style="color: #999;">« Anterior</span>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+            <strong>{{ num }}</strong>
+        {% else %}
+            <a href="?page={{ num }}">{{ num }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Próximo »</a>
+    {% else %}
+        <span style="color: #999;">Próximo »</span>
+    {% endif %}
+
+</div>
+
+{% endblock %}

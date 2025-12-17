@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h2>Lista de Editoras</h2>
+
+<a href="{% url 'editora_create' %}" class="btn btn-success">➕ Nova Editora</a>
+
+<table border="1" cellpadding="8" style="margin-top:10px;">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Ações</th>
+    </tr>
+    {% for editora in editoras %}
+    <tr>
+        <td>{{ editora.id }}</td>
+        <td>{{ editora.nome }}</td>
+        <td>
+            <a href="{% url 'editora_update' editora.id %}">✏️ Editar</a> |
+            <a href="{% url 'editora_delete' editora.id %}">🗑️ Excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">Nenhuma editora cadastrada.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

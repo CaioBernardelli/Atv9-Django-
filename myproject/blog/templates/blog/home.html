@@ -1,0 +1,46 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Template Home{% endblock %}
+
+{% block content %}
+    <h1>Olá, {{nome}}!</h1>
+    <p>Hoje a data é {{now|date:"d/m/Y"}} </p>
+
+    <h2>Questão 2</h2>
+    {% if is_logged_in == True %}
+    <p>Bem vindo de volta!</p>
+    {% else %}
+    <p>Faça login para continuar.</p>
+    {% endif %}
+
+    {% if age >= 18 %}
+    <p>Maior de idade</p>
+    {% else %}
+    <p>Menor de idade</p>
+    {% endif %}
+
+    {% if role == "admin" %}
+    <p>Olá Administrador.</p>
+    {% else %}
+    <p>Olá Usuário.</p>
+    {% endif %}
+
+    <p>Questão 3:</p>
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+        </tr>
+        {% for produto in produtos %}
+        <tr>
+            <td>{{ forloop.counter }}: {{ produto.nome }}</td>
+            <td>R$ {{ produto.preco }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>Questão 4:</p>
+    <a href="{% url 'blog_contato' 99381398 %}">Página de Contato</a>
+
+    <p>Questão 5:</p>
+{% endblock %}

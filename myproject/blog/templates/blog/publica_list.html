@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h2>Lista de Publicações</h2>
+
+<a href="{% url 'publica_create' %}" class="btn btn-success">➕ Nova Publicação</a>
+
+<table border="1" cellpadding="8" style="margin-top:10px;">
+    <tr>
+        <th>Livro</th>
+        <th>Autor</th>
+        <th>Ações</th>
+    </tr>
+    {% for publica in publicacoes %}
+    <tr>
+        <td>{{ publica.livro.titulo }}</td>
+        <td>{{ publica.autor.nome }}</td>
+        <td>
+            <a href="{% url 'publica_update' publica.id %}">✏️ Editar</a> |
+            <a href="{% url 'publica_delete' publica.id %}">🗑️ Excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">Nenhuma publicação cadastrada.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

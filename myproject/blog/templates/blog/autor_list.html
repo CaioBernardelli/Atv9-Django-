@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h2>Lista de Autores</h2>
+
+<a href="{% url 'autor_create' %}" class="btn btn-success">➕ Novo Autor</a>
+
+<table border="1" cellpadding="8" style="margin-top:10px;">
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Ações</th>
+    </tr>
+    {% for autor in autores %}
+    <tr>
+        <td>{{ autor.id }}</td>
+        <td>{{ autor.nome }}</td>
+        <td>
+            <a href="{% url 'autor_update' autor.id %}">✏️ Editar</a> |
+            <a href="{% url 'autor_delete' autor.id %}">🗑️ Excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">Nenhum autor cadastrado.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

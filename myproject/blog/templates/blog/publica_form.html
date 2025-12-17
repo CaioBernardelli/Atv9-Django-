@@ -1,0 +1,11 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h2>{{ acao }} Publicação</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{{ acao }}</button>
+    <a href="{% url 'publica_list' %}">Cancelar</a>
+</form>
+{% endblock %}
